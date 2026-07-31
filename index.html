@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Comptoir de la Tour de Pizz | Pizzeria Artisanale à Bidache</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #c83e2b;
+            --primary-dark: #9e2a1b;
+            --secondary: #d4a359;
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-light: #f5f5f7;
+            --text-muted: #a0a0a0;
+            --accent-green: #2e7d32;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            box-shadow: 0 0 15px rgba(200, 62, 43, 0.5);
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(200, 62, 43, 0.4);
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.9)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin-top: 60px;
+        }
+
+        .badge-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .badge-rating i {
+            color: #ffc107;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        /* --- QUICK INFO BAR --- */
+        .info-bar {
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px 0;
+        }
+
+        .info-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .info-item div h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .info-item div p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SECTION GENERAL STYLES --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(18, 18, 18, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .about-badge .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Cinzel', serif;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .features-list i {
+            color: var(--accent-green);
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-color: rgba(212, 163, 89, 0.3);
+        }
+
+        .menu-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-img img {
+            transform: scale(1.08);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .menu-details {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-size: 1.25rem;
+            color: var(--text-light);
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Cinzel', serif;
+        }
+
+        .menu-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-wrapper {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 50px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .reviews-summary {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rating-num {
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: 'Cinzel', serif;
+            color: var(--text-light);
+            line-height: 1;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .rating-count {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .reviewer-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-stars {
+            color: #ffc107;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .owner-reply {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+        .owner-reply-title {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* --- LOCATION & HOURS SECTION --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-block {
+            margin-bottom: 30px;
+        }
+
+        .info-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-block h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+        }
+
+        .hours-list li.active-day {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-open {
+            background: rgba(46, 125, 50, 0.2);
+            color: #66bb6a;
+            border: 1px solid rgba(46, 125, 50, 0.4);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(0.8) invert(0.9) contrast(1.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0a0a0a;
+            padding: 50px 20px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 992px) {
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+                <div class="logo-text">
+                    LE COMPTOIR
+                    <span>DE LA TOUR DE PIZZ</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="tel:0559564548" class="nav-cta">
+                <i class="fa-solid fa-phone"></i>
+                <span>05 59 56 45 48</span>
+            </a>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="badge-rating">
+                <i class="fa-solid fa-star"></i>
+                <span><strong>4,6 / 5</strong> basé sur 155 avis Google</span>
+            </div>
+            <h1>Le Vrai Goût de la <span>Pizza Artisanale</span> à Bidache</h1>
+            <p>Pizzas généreuses, pâte fraîche pétrie chaque jour et ingrédients sélectionnés avec soin. Sur place ou à emporter.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="nav-cta" style="padding: 12px 30px;">Découvrir le Menu</a>
+                <a href="#contact" class="btn-secondary">Nous Trouver</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK INFO BAR -->
+    <div class="info-bar">
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>70 Rte de Came</h4>
+                    <p>64520 Bidache</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h4>Ferme à 13:30</h4>
+                    <p>Rouvre ce soir à 18:00</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-utensils"></i>
+                <div>
+                    <h4>Services</h4>
+                    <p>Sur place & Vente à emporter</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-euro-sign"></i>
+                <div>
+                    <h4>Prix Moyen</h4>
+                    <p>10 € – 20 € par personne</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="apropos">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?q=80&w=800&auto=format&fit=crop" alt="Pizzaiolo préparant une pizza">
+                <div class="about-badge">
+                    <div class="number">100%</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Fait Maison</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-subtitle">Savoir-Faire & Passion</span>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">L'Art de la Pizza par Olivier & Kelly</h2>
+                <p>Bienvenue au <strong>Comptoir de la Tour de Pizz</strong> ! Implantés au cœur de Bidache, nous vous accueillons avec le sourire et la passion de la véritable cuisine conviviale.</p>
+                <p>Nos pizzas sont réputées pour être parmi les plus généreuses et savoureuses de la région. Tout est préparé avec des ingrédients frais, une pâte étalée à la main et cuite à la perfection.</p>
+                
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Pâte artisanale fraîche</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Ingrédients locaux & frais</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Formules Pizza à la Part</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Accueil chaleureux</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu">
+        <div class="section-header">
+            <span class="section-subtitle">Pour tous les goûts</span>
+            <h2 class="section-title">Notre Menu Gourmand</h2>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">Tous les Plats</button>
+            <button class="tab-btn" onclick="filterMenu('pizzas')">Pizzas Incontournables</button>
+            <button class="tab-btn" onclick="filterMenu('specialites')">Spécialités & Roll Up</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts & Boissons</button>
+        </div>
+
+        <div class="menu-grid" id="menuContainer">
+            <!-- Item 1 -->
+            <div class="menu-item" data-category="specialites">
+                <div class="menu-img">
+                    <span class="popular-badge">Populaire</span>
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop" alt="Pizza a la Part">
+                </div>
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <h3 class="menu-title">Pizza À la Part</h3>
+                        <span class="menu-price">4,50 €</span>
+                    </div>
+                    <p class="menu-desc">Idéal pour une petite faim ou pour varier les plaisirs. Part généreuse au choix parmi la sélection du jour.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-item" data-category="specialites">
+                <div class="menu-img">
+                    <span class="popular-badge">Spécialité</span>
+                    <img src="https://images.unsplash.com/photo-1619740455993-9e612b1af08a?q=80&w=600&auto=format&fit=crop" alt="Roll Up Manhattan Hot Dog">
+                </div>
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <h3 class="menu-title">Roll Up Manhattan Hot Dog</h3>
+                        <span class="menu-price">9,50 €</span>
+                    </div>
+                    <p class="menu-desc">Notre création originale roulée ! Saucisse gourmande, cheddar fondu, oignons crispy et sauce spéciale.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-item" data-category="pizzas">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600&auto=format&fit=crop" alt="Pizza Reine">
+                </div>
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <h3 class="menu-title">La Tour de Pizz</h3>
+                        <span class="menu-price">13,50 €</span>
+                    </div>
+                    <p class="menu-desc">Sauce tomate maison, mozzarella fior di latte, jambon blanc, champignons frais, œuf et emmental.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-item" data-category="pizzas">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop" alt="Pizza 4 Fromages">
+                </div>
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <h3 class="menu-title">La Basque 4 Fromages</h3>
+                        <span class="menu-price">14,00 €</span>
+                    </div>
+                    <p class="menu-desc">Crème fraîche, mozzarella, fromage de brebis local, bleu, chèvre et une touche de piment d'Espelette.</p>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="menu-item" data-category="pizzas">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" alt="Pizza Pepperoni">
+                </div>
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <h3 class="menu-title">La Pepperoni Piccante</h3>
+                        <span class="menu-price">12,50 €</span>
+                    </div>
+                    <p class="menu-desc">Sauce tomate épicée, mozzarella melting, tranches de pepperoni croustillantes et origan.</p>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="menu-item" data-category="desserts">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop" alt="Tiramisu">
+                </div>
+                <div class="menu-details">
+                    <div class="menu-header">
+                        <h3 class="menu-title">Tiramisu Maison</h3>
+                        <span class="menu-price">4,50 €</span>
+                    </div>
+                    <p class="menu-desc">Le classique italien fait maison au café expresso et mascarpone onctueux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="avis">
+        <div class="section-header">
+            <span class="section-subtitle">Avis Vérifiés</span>
+            <h2 class="section-title">Ce que disent nos clients</h2>
+        </div>
+
+        <div class="reviews-wrapper">
+            <div class="reviews-summary">
+                <div class="rating-num">4,6</div>
+                <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <div class="rating-count">Basé sur 155 avis Google Maps</div>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">T</div>
+                        <div class="reviewer-info">
+                            <h4>Theo</h4>
+                            <span>Visité en Décembre</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Nous y sommes allés après avoir vu les avis, et effectivement, vous ne serez pas déçu ! Les pizzas y sont généreuses et tout simplement excellentes, prix tout à fait raisonnable."</p>
+                    <div class="owner-reply">
+                        <div class="owner-reply-title"><i class="fa-solid fa-reply"></i> Réponse du propriétaire</div>
+                        <p style="color: var(--text-muted);">Un grand Merci pour votre commentaire et au plaisir de vous retrouver !</p>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar" style="background: #8e44ad;">L</div>
+                        <div class="reviewer-info">
+                            <h4>Lolita Puyau</h4>
+                            <span>Visité en Mars</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Nous adorons venir à cette pizzeria. Tout le personnel est adorable et très aimable. Les pizzas sont les meilleures du coin. Je recommande vivement !"</p>
+                    <div class="owner-reply">
+                        <div class="owner-reply-title"><i class="fa-solid fa-reply"></i> Réponse du propriétaire</div>
+                        <p style="color: var(--text-muted);">Merci beaucoup à vous, c'est très apprécié ! Au plaisir de vous revoir !</p>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar" style="background: #27ae60;">N</div>
+                        <div class="reviewer-info">
+                            <h4>Nikidog</h4>
+                            <span>Visité en Février</span>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Toujours très bien accueilli et avec le sourire ! Olivier et Kelly sont adorables. Les Pizzas excellentes et faites maison."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & HOURS SECTION -->
+    <section id="contact">
+        <div class="section-header">
+            <span class="section-subtitle">Où nous trouver</span>
+            <h2 class="section-title">Informations & Horaires</h2>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-block">
+                    <h3><i class="fa-solid fa-clock"></i> Horaires d'ouverture</h3>
+                    <ul class="hours-list">
+                        <li><span>Lundi - Samedi</span> <span>11:30–13:30 | 18:00–21:30</span></li>
+                        <li class="active-day"><span>Dimanche</span> <span>18:00–21:30</span></li>
+                    </ul>
+                    <span class="status-tag status-open"><i class="fa-solid fa-door-open"></i> Ferme bientôt à 13:30 · Rouvre à 18:00</span>
+                </div>
+
+                <div class="info-block">
+                    <h3><i class="fa-solid fa-map-pin"></i> Adresse</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 8px;">70 Route de Came, 64520 Bidache</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;"><i class="fa-solid fa-location-crosshairs"></i> Plus Code: FVM6+HQ Bidache</p>
+                </div>
+
+                <div class="info-block">
+                    <h3><i class="fa-solid fa-phone"></i> Commandes & Réservations</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 12px;">Appelez-nous directement pour passer commande :</p>
+                    <a href="tel:0559564548" class="nav-cta" style="display: inline-flex;"><i class="fa-solid fa-phone"></i> 05 59 56 45 48</a>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.742813134607!2d-1.1441864!3d43.4842777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5915d78703ed71%3A0xb304c4b5d259e847!2s70%20Rte%20de%20Came%2C%2064520%20Bidache!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-pizza-slice"></i></div>
+                <div class="logo-text">
+                    LE COMPTOIR
+                    <span>DE LA TOUR DE PIZZ</span>
+                </div>
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Pizzeria artisanale à Bidache · Sur place & à emporter</p>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Le Comptoir de la Tour de Pizz. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Effet d'ombre sur la barre de navigation au scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Menu mobile hamburger
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Filtrage dynamique du menu par catégories
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
